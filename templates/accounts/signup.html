@@ -1,0 +1,33 @@
+{% extends "base.html" %} {% load static %} {% block title %} Sign Up |
+HeartSync {% endblock %} {% block body %}
+
+<div class="auth-shell">
+  <form method="POST" class="auth-card">
+    {% csrf_token %}
+
+    <h2>Create your account</h2>
+
+    {% if form.non_field_errors %}
+    <div class="form-error">{{ form.non_field_errors }}</div>
+    {% endif %} {% for field in form %}
+
+    <div class="form-group">
+      <label for="{{ field.id_for_label }}"> {{ field.label }} </label>
+
+      {{ field }} {% if field.errors %}
+      <div class="form-error">{{ field.errors|striptags }}</div>
+      {% endif %}
+    </div>
+
+    {% endfor %}
+
+    <button type="submit" class="btn-primary">Sign Up</button>
+
+    <p class="auth-alt">
+      Already have an account?
+      <a href="{% url 'login' %}">Log in</a>
+    </p>
+  </form>
+</div>
+
+{% endblock %}

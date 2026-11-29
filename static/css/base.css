@@ -1,0 +1,233 @@
+:root {
+  --primary: #ff4b5c;
+  --primary-dark: #c0392b;
+  --light: #ffffff;
+  --text: #1a1a1a;
+  --muted: #8a7a7a;
+  --radius: 14px;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  line-height: 1.6;
+  color: var(--text);
+  background: #fff;
+}
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+a {
+  text-decoration: none;
+  color: var(--primary);
+}
+ul {
+  list-style-position: inside;
+}
+
+.btn-primary,
+.submit-btn {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 12px 22px;
+  border-radius: 60px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-block;
+  text-align: center;
+  transition: 0.2s;
+}
+.btn-primary:hover,
+.submit-btn:hover {
+  background: var(--primary-dark);
+}
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+  font: inherit;
+}
+.inline {
+  display: inline;
+}
+
+/* Auth */
+.auth-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  background: linear-gradient(135deg, #ff4b5c, #ff8a8a);
+}
+.auth-card {
+  background: #fff;
+  padding: 2rem;
+  border-radius: var(--radius);
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.auth-card h2 {
+  margin-bottom: 8px;
+}
+.auth-card input,
+.auth-card textarea {
+  padding: 12px 14px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  font: inherit;
+  width: 100%;
+}
+.auth-card label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-top: 6px;
+}
+.form-error {
+  color: #c0392b;
+  font-size: 0.85rem;
+}
+.auth-alt {
+  text-align: center;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+
+/* Topbar */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 24px;
+  background: linear-gradient(135deg, #ff4b5c, #ff8a8a);
+  color: #fff;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.topbar .logo {
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.3rem;
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+}
+.topbar-links {
+  display: flex;
+  gap: 18px;
+  align-items: center;
+}
+.topbar-links a,
+.topbar-links button {
+  color: #fff;
+  font-weight: 600;
+}
+.badge {
+  background: #fff;
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.75rem;
+  margin-left: 4px;
+}
+.badge.hidden {
+  display: none;
+}
+
+/* Notification popup */
+.like-popup {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2000;
+  background: #fff;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  width: min(360px, 90vw);
+  padding: 16px 18px;
+  animation: slideIn 0.3s ease;
+}
+.like-popup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.like-popup-close {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  cursor: pointer;
+  line-height: 1;
+}
+.like-popup ul {
+  padding-left: 16px;
+  font-size: 0.9rem;
+}
+.like-popup-cta {
+  display: inline-block;
+  margin-top: 10px;
+  font-weight: 700;
+}
+@keyframes slideIn {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Notifications & matches rows */
+.notif-row,
+.match-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 12px;
+  background: #fafafa;
+  margin-bottom: 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.notif-row.unread {
+  background: #fff1f3;
+}
+.notif-row img,
+.match-row img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.match-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.muted {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.empty-state {
+  color: var(--muted);
+  text-align: center;
+  padding: 2rem;
+}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Chat with {{ other.username }} | HeartSync{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/chat.css' %}" />{% endblock %}
+{% block body %}
+<nav class="topbar">
+  <a href="{% url 'dating:matches' %}" class="logo"><i class="fa-solid fa-arrow-left"></i> Matches</a>
+  <div class="chat-header-user">
+    <img src="{% if other.profile.photo %}{{ other.profile.photo.url }}{% else %}{% static 'images/user.jpg' %}{% endif %}" alt="" />
+    <strong>{{ other.username }}</strong>
+    <span class="muted">{{ other.profile.city }}</span>
+  </div>
+</nav>
+
+<div class="chat-shell" id="chatShell"
+     data-match-id="{{ match.id }}"
+     data-me-id="{{ me.id }}"
+     data-me="{{ me.username }}">
+  <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+  <form class="chat-form" id="chatForm" autocomplete="off">
+    {% csrf_token %}
+    <input type="text" id="chatInput" name="body" maxlength="1000" placeholder="Write a message…" required />
+    <button type="submit" class="btn-primary"><i class="fas fa-paper-plane"></i></button>
+  </form>
+  <p class="chat-status" id="chatStatus">Connecting…</p>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/chat.js' %}"></script>{% endblock %}

@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Find Your Match | HeartSync{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/profile.css' %}" />{% endblock %}
+{% block body %}
+<nav class="topbar">
+  <a href="{% url 'home' %}" class="logo"><i class="fa-solid fa-heartbeat"></i> HeartSync</a>
+  <div class="topbar-links">
+    <a href="{% url 'dating:matches' %}">
+      Matches
+      {% if unread_messages_total %}<span class="badge">{{ unread_messages_total }}</span>{% endif %}
+    </a>
+    <a href="{% url 'dating:notifications' %}">
+      <i class="fa-regular fa-bell"></i>
+      <span id="notif-badge" class="badge {% if not unread_likes_count %}hidden{% endif %}">
+        {{ unread_likes_count }}
+      </span>
+    </a>
+    <a href="{% url 'accounts:edit_profile' %}">My profile</a>
+    <form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}
+      <button type="submit" class="link-btn">Log out</button>
+    </form>
+  </div>
+</nav>
+
+<div class="app-container">
+  <form method="get" class="search-section">
+    <div class="search-bar">
+      <i class="fas fa-search"></i>
+      <input type="text" name="q" value="{{ q }}" placeholder="Search by name, city, bio..." />
+      <button type="submit"><i class="fas fa-filter"></i> Search</button>
+    </div>
+    <div class="filter-options">
+      <select name="age" onchange="this.form.submit()">
+        <option value="" {% if not age %}selected{% endif %}>Any age</option>
+        <option value="18-21" {% if age == '18-21' %}selected{% endif %}>18–21</option>
+        <option value="21-25" {% if age == '21-25' %}selected{% endif %}>21–25</option>
+        <option value="25+" {% if age == '25+' %}selected{% endif %}>25+</option>
+      </select>
+      <select name="city" onchange="this.form.submit()">
+        <option value="all" {% if city == 'all' or not city %}selected{% endif %}>All cities</option>
+        <option value="Kwara" {% if city == 'Kwara' %}selected{% endif %}>Kwara</option>
+        <option value="Ibadan" {% if city == 'Ibadan' %}selected{% endif %}>Ibadan</option>
+        <option value="Lagos" {% if city == 'Lagos' %}selected{% endif %}>Lagos</option>
+        <option value="Abuja" {% if city == 'Abuja' %}selected{% endif %}>Abuja</option>
+      </select>
+    </div>
+  </form>
+
+  <h3 class="grid-heading"><i class="fas fa-users"></i> People around you</h3>
+
+  <div class="cards-grid" id="peopleGrid">
+    {% for person in people %}
+      <div class="person-card" data-user-id="{{ person.id }}">
+        <img
+          src="{% if person.profile.photo %}{{ person.profile.photo.url }}{% else %}{% static 'images/user.jpg' %}{% endif %}"
+          alt="{{ person.username }}"
+          loading="lazy"
+        />
+        <h4>{{ person.username }}, {{ person.profile.age }}</h4>
+        <p><i class="fas fa-location-dot"></i> {{ person.profile.city }}</p>
+        <div class="card-actions">
+          <button
+            class="like-btn {% if person.id in liked_ids %}liked{% endif %}"
+            data-user-id="{{ person.id }}"
+            data-url="{% url 'dating:like' person.id %}"
+            data-unlike-url="{% url 'dating:unlike' person.id %}"
+            aria-label="Like {{ person.username }}"
+          >
+            <i class="{% if person.id in liked_ids %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i>
+          </button>
+          {% if person.id in matched_ids %}
+            <a href="{% url 'dating:matches' %}" class="match-badge" title="You matched!">
+              <i class="fas fa-comments"></i>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    {% empty %}
+      <p class="empty-state">No profiles match your filters.</p>
+    {% endfor %}
+  </div>
+</div>
+
+<div id="lightbox" class="lightbox" aria-hidden="true">
+  <button class="lightbox-close" aria-label="Close">×</button>
+  <img id="lightbox-img" src="" alt="" />
+  <div id="lightbox-name"></div>
+</div>
+{% endblock %}
+{% block extra_js %}<script src="{% static 'js/profile.js' %}"></script>{% endblock %}

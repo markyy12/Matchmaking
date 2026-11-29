@@ -1,0 +1,42 @@
+{% extends "base.html" %} {% load static %} {% block title %}Your Matches |
+HeartSync{% endblock %} {% block body %}
+<nav class="topbar">
+  <a href="{% url 'dating:profiles' %}" class="logo"
+    ><i class="fa-solid fa-heartbeat"></i> HeartSync</a
+  >
+  <div class="topbar-links">
+    <a href="{% url 'dating:profiles' %}">Discover</a>
+    <a href="{% url 'dating:notifications' %}">Notifications</a>
+    <a href="{% url 'accounts:edit_profile' %}">My profile</a>
+    <form method="post" action="{% url 'logout' %}" class="inline">
+      {% csrf_token %}
+      <button type="submit" class="link-btn">Log out</button>
+    </form>
+  </div>
+</nav>
+
+<div class="app-container">
+  <h2>Your matches</h2>
+  {% for item in items %}
+  <a href="{% url 'dating:chat_room' item.match.id %}" class="match-row">
+    <img
+      src="{% if item.other.profile.photo %}{{ item.other.profile.photo.url }}{% else %}{% static 'images/user.jpg' %}{% endif %}"
+      alt=""
+    />
+    <div class="match-meta">
+      <strong>{{ item.other.username }}</strong>
+      <span class="muted">
+        {% if item.last %}{{ item.last.body|truncatechars:50 }}{% else %}Say hi
+        👋{% endif %}
+      </span>
+    </div>
+    {% if item.unread %}<span class="badge">{{ item.unread }}</span>{% endif %}
+  </a>
+  {% empty %}
+  <p class="empty-state">
+    No matches yet. Keep liking — matches appear here when you both like each
+    other.
+  </p>
+  {% endfor %}
+</div>
+{% endblock %}

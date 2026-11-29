@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile | HeartSync{% endblock %}
+{% block body %}
+<div class="auth-shell">
+  <form method="post" enctype="multipart/form-data" class="auth-card">
+    {% csrf_token %}
+    <h2>Your profile</h2>
+    {% for field in form %}
+      <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+      {{ field }}
+      {% if field.errors %}<div class="form-error">{{ field.errors|striptags }}</div>{% endif %}
+    {% endfor %}
+    <button type="submit" class="btn-primary">Save</button>
+  </form>
+</div>
+{% endblock %}

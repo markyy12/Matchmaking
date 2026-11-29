@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% load static %}
+{% block title %}Notifications | HeartSync{% endblock %}
+{% block body %}
+<nav class="topbar">
+  <a href="{% url 'dating:profiles' %}" class="logo"><i class="fa-solid fa-heartbeat"></i> HeartSync</a>
+  <div class="topbar-links">
+    <a href="{% url 'dating:matches' %}">Matches</a>
+    <a href="{% url 'dating:profiles' %}">Discover</a>
+  </div>
+</nav>
+<div class="app-container">
+  <h2>Your notifications</h2>
+  {% for like in likes %}
+    <div class="notif-row {% if not like.is_read %}unread{% endif %}">
+      <img src="{% if like.from_user.profile.photo %}{{ like.from_user.profile.photo.url }}{% else %}{% static 'images/user.jpg' %}{% endif %}" alt="" />
+      <div>
+        <strong>{{ like.from_user.username }}</strong> liked your profile
+        <div class="muted">{{ like.created_at|timesince }} ago · {{ like.from_user.profile.city }}</div>
+      </div>
+    </div>
+  {% empty %}
+    <p class="empty-state">No notifications yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}

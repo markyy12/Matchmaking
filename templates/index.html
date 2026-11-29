@@ -1,0 +1,244 @@
+{% extends "base.html" %} {% load static %} {% block title %}HeartSync | Find
+Your Match{% endblock %} {% block extra_css %}<link
+  rel="stylesheet"
+  href="{% static 'css/style.css' %}"
+/>{% endblock %} {% block body %}
+<header>
+  <div class="container header-container">
+    <div class="logo">
+      <div class="logo-text">
+        <i class="fa-solid fa-heartbeat"></i>HeartSync
+      </div>
+    </div>
+
+    <div class="hamburger" id="hamburger">
+      <i class="fas fa-bars"></i>
+    </div>
+
+    <ul class="nav-menu" id="nav-menu">
+      <li><a href="#about">About</a></li>
+      <li>
+        {% if user.is_authenticated %}
+        <a href="{% url 'dating:profiles' %}">Find Love</a>
+        {% else %}
+        <a href="{% url 'accounts:signup' %}">Find Love</a>
+        {% endif %}
+      </li>
+      <li><a href="#be-loved">Love &amp; Be Loved</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    {% if user.is_authenticated %}
+    <a href="{% url 'dating:profiles' %}" class="cta-btn">Find a match</a>
+    {% else %}
+    <a href="{% url 'accounts:signup' %}" class="cta-btn">Find a match</a>
+    {% endif %}
+  </div>
+
+  <div class="hero-section">
+    <div class="hero">
+      <h1>Love Like in the Movies</h1>
+      <p>We help loving hearts find each other in Nigeria</p>
+      <a href="#find-love" class="btn">I need love!</a>
+    </div>
+
+    <div class="img">
+      <img src="{% static 'images/couple.png' %}" alt="Happy couple" id="img" />
+    </div>
+  </div>
+</header>
+
+<section class="about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image"><span></span></div>
+      <div class="about-content">
+        <div class="pink-line"></div>
+        <h2>About Us</h2>
+        <p>
+          HeartSync is where real connections start. We help you find love, be
+          loved, and build stories worth keeping. It is a confidential dating
+          community built on respect, privacy, and made for people who believe
+          love still wins.
+        </p>
+        <p>
+          At HeartSync, we connect people all around Kwara state through secure,
+          honest matchmaking designed for serious relationships.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="process-section">
+  <div class="container">
+    <div class="pink-line"></div>
+    <h2>How to Find Your Love</h2>
+    <div class="process-grid">
+      <div class="process-card">
+        <i class="fa-regular fa-envelope-open"></i>
+        <p><span>1.</span> Send a request to the Happy Couples managers;</p>
+      </div>
+      <div class="process-card">
+        <i class="fa-solid fa-handshake"></i>
+        <p>
+          <span>2.</span> Personally meet with our staff to draw up a profile;
+        </p>
+      </div>
+      <div class="process-card">
+        <i class="fa-regular fa-comments"></i>
+        <p>
+          <span>3.</span> Get free consultations with a stylist and
+          psychologist;
+        </p>
+      </div>
+      <div class="process-card">
+        <i class="fa-solid fa-camera"></i>
+        <p>
+          <span>4.</span> Create a portfolio with our photographer for free;
+        </p>
+      </div>
+      <div class="process-card">
+        <i class="fa-solid fa-user-friends"></i>
+        <p><span>5.</span> Go on a romantic date with each candidate;</p>
+      </div>
+      <div class="process-card">
+        <i class="fa-solid fa-comment-dots"></i>
+        <p>
+          <span>6.</span> If the selected candidates don't add up, we will offer
+          more;
+        </p>
+      </div>
+      <div class="process-card">
+        <i class="fa-regular fa-heart-crack"></i>
+        <p><span>7.</span> Find the love of your life in the state of Kwara;</p>
+      </div>
+      <div class="process-card">
+        <i class="fa-solid fa-ring"></i>
+        <p>
+          <span>8.</span> Celebrate your spectacular wedding and be happy
+          together!
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="love-section" id="be-loved">
+  <div class="container">
+    <div class="pink-line"></div>
+    <h2>You Deserve to Love and Be Loved</h2>
+    <div class="love-grid">
+      <div class="love-card">
+        <i class="fa-solid fa-lock-open"></i>
+        <p>
+          Open your heart to the love of your life, and believe in successful
+          relationships.
+        </p>
+      </div>
+      <div class="love-card">
+        <i class="fa-solid fa-handshake-angle"></i>
+        <p>
+          Enjoy getting acquainted with smart, prosperous potential partners.
+        </p>
+      </div>
+      <div class="love-card">
+        <i class="fa-solid fa-user-friends"></i>
+        <p>Go on dates and feel more self-confident, forthcoming and funny.</p>
+      </div>
+      <div class="love-card">
+        <i class="fa-regular fa-heart"></i>
+        <p>
+          Believe again that dates can be enjoyable, interesting, and romantic.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="confidentiality-section">
+  <div class="confidentiality-wrapper">
+    <div class="dark-info-box">
+      <div class="confi-pink-line"></div>
+      <h2>100%<br />Confidentiality</h2>
+      <p>
+        Your privacy is the foundation of love at HeartSync. Every chat, photo
+        and detail you share stays locked in our encrypted vault, visible only
+        to you and your chosen matches. We never sell your data, post without
+        consent, or reveal your activity to third parties.
+      </p>
+      <p>
+        Our team follows strict confidentiality protocols, with regular security
+        audits to protect your heart and your identity.
+      </p>
+    </div>
+  </div>
+  <div class="img-container"></div>
+</section>
+
+<section class="cta-section" id="find-love">
+  <div class="cta-wrapper">
+    <div class="white-form-box">
+      <div class="pink-line"></div>
+      <h3>Ready to Fall<br />in Love?</h3>
+      {% if user.is_authenticated %}
+      <p>Head to the discover page and start matching.</p>
+      <a
+        href="{% url 'dating:profiles' %}"
+        class="submit-btn"
+        style="display: block; text-align: center; text-decoration: none"
+      >
+        Start matching
+      </a>
+      {% else %}
+      <p>Create your free account and we'll help you find the one.</p>
+      <a
+        href="{% url 'accounts:signup' %}"
+        class="submit-btn"
+        style="display: block; text-align: center; text-decoration: none"
+      >
+        Create account
+      </a>
+      {% endif %}
+    </div>
+  </div>
+  <div class="image-container"></div>
+</section>
+
+<section class="contacts-section" id="contact">
+  <div class="pink-line"></div>
+  <h2>Contacts</h2>
+  <div class="footer-grid">
+    <div class="address-card">
+      <h4>Happy Couple</h4>
+      <label>Address</label>
+      <p>Offa, Kwara State</p>
+      <label>Phone</label>
+      <p>+2348068736505</p>
+    </div>
+  </div>
+  <div class="contact-image"><span></span></div>
+</section>
+
+<div id="chatWidget" class="chat-widget" title="Scroll to bottom">
+  <i id="widgetIcon" class="fa-solid fa-arrow-down"></i>
+</div>
+
+<footer>
+  <div class="container">
+    <div class="footer-logo">
+      <i class="fa-solid fa-heartbeat"></i>HeartSync
+    </div>
+    <p>We find true love for single people in a big country.</p>
+    <div class="social-icons">
+      <a href="#" aria-label="Facebook"
+        ><i class="fa-brands fa-facebook-f"></i
+      ></a>
+      <a href="https://wa.me/+2348068736505" aria-label="WhatsApp"
+        ><i class="fa-brands fa-whatsapp"></i
+      ></a>
+      <a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+    </div>
+  </div>
+</footer>
+{% endblock %}
