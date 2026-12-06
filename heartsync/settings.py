@@ -13,7 +13,6 @@ ALLOWED_HOSTS = ["*"]
 
 
 INSTALLED_APPS = [
-    "Jazzmin",
     "daphne",
     "django.contrib.admin",
     "django.contrib.auth",
